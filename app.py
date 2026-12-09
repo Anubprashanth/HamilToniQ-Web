@@ -34,7 +34,7 @@ code, pre {font-family:'DM Mono',monospace;}
 </style>
 <div class="hero">
   <div class="eyebrow">QUANTUM OPTIMIZATION • QAOA • MIXER HAMILTONIANS</div>
-  <h1>HamilToniQ</h1>
+  <h1>Quantum Edge</h1>
   <p>Interactive research lab for comparing QAOA mixer Hamiltonians, exploring Max-Cut instances, and reducing XY-mixer circuit depth with hardware-aware scheduling.</p>
 </div>
 """, unsafe_allow_html=True)
@@ -96,7 +96,7 @@ with tab1:
         st.divider(); st.subheader("Most probable measured states (exact probabilities)")
         df = pd.DataFrame(result["top_states"], columns=["Bitstring", "Probability", "Cut value"])
         st.dataframe(df.style.format({"Probability":"{:.3%}"}), use_container_width=True, hide_index=True)
-        st.download_button("⬇ Download state probabilities CSV", df.to_csv(index=False), file_name="hamiltoniq_state_probabilities.csv", mime="text/csv")
+        st.download_button("⬇ Download state probabilities CSV", df.to_csv(index=False), file_name="Quantum Edge_state_probabilities.csv", mime="text/csv")
         st.subheader("Circuit structure")
         cm = circuit_metrics(result["circuit"])
         c1,c2,c3,c4 = st.columns(4)
@@ -127,15 +127,15 @@ with tab2:
         metric=st.selectbox("Chart metric",["Approximation ratio","Optimal probability","Circuit depth","2-qubit gates","Runtime (s)"])
         chart=bdf.set_index("Mixer")[[metric]]
         st.bar_chart(chart)
-        st.download_button("⬇ Download benchmark CSV",bdf.to_csv(index=False),file_name="hamiltoniq_mixer_benchmark.csv",mime="text/csv")
+        st.download_button("⬇ Download benchmark CSV",bdf.to_csv(index=False),file_name="Quantum Edge_mixer_benchmark.csv",mime="text/csv")
     else:
         st.info("Run the benchmark to generate a side-by-side comparison. The benchmark can take longer than a single QAOA run.")
 
 with tab3:
     st.subheader("Hardware-aware XY-mixer scheduling")
-    st.markdown('<p class="section-note">The original HamilToniQ idea groups coupling-map edges into parallel steps. Edges sharing a qubit must be placed in different steps.</p>',unsafe_allow_html=True)
-    preset = st.selectbox("Coupling-map example",["HamilToniQ 13-qubit example","Small line (5 qubits)","Small grid (3×3)"])
-    if preset=="HamilToniQ 13-qubit example":
+    st.markdown('<p class="section-note">The original Quantum Edge idea groups coupling-map edges into parallel steps. Edges sharing a qubit must be placed in different steps.</p>',unsafe_allow_html=True)
+    preset = st.selectbox("Coupling-map example",["Quantum Edge 13-qubit example","Small line (5 qubits)","Small grid (3×3)"])
+    if preset=="Quantum Edge 13-qubit example":
         n=13; edges=[(0,1),(1,2),(1,3),(0,4),(4,5),(4,6),(3,5),(0,10),(10,11),(10,12),(6,12),(0,7),(7,9),(7,8)]
     elif preset=="Small line (5 qubits)":
         n=5; edges=[(0,1),(1,2),(2,3),(3,4)]
@@ -149,7 +149,7 @@ with tab3:
             st.markdown(f"**Step {i+1}:** `"+", ".join(f"{u}–{v}" for u,v in group)+"`")
     with b:
         graph_c=nx.Graph(); graph_c.add_nodes_from(range(n)); graph_c.add_edges_from(edges)
-        if preset=="HamilToniQ 13-qubit example":
+        if preset=="Quantum Edge 13-qubit example":
             coords=[[2,2],[1,1],[0,1],[1,0],[3,1],[3,0],[4,1],[1,3],[0,3],[1,4],[3,3],[3,4],[4,3]]
             pos={i:(coords[i][1],-coords[i][0]) for i in range(n)}
         elif preset.startswith("Small line"):
@@ -180,7 +180,7 @@ with tab3:
 with tab4:
     st.subheader("What this application demonstrates")
     st.markdown("""
-**HamilToniQ** is a QAOA benchmarking project focused on mixer Hamiltonians and practical circuit implementation.
+**Quantum Edge** is a QAOA benchmarking project focused on mixer Hamiltonians and practical circuit implementation.
 
 1. **Problem formulation:** Standard, Three-Regular, and Sherrington–Kirkpatrick-style graph instances.
 2. **Mixer formulation:** X, XY Ring, XY Parity, and XY Full mixers.
@@ -190,5 +190,4 @@ with tab4:
 
 **Important scope note:** this public demo runs exact statevector simulation. IBM Quantum hardware execution and IBM Runtime error mitigation are optional extensions and are not silently represented as having run on real hardware.
     """)
-    st.markdown("**Original project:** [Louisanity/HamilToniQ on GitHub](https://github.com/Louisanity/HamilToniQ)")
     st.markdown("**Deployment:** Streamlit Community Cloud can host this app directly from a GitHub repository.")
