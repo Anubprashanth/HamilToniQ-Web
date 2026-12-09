@@ -10,7 +10,7 @@ from quantum_engine import (
     find_sub_group, circuit_metrics, evaluate_theta,
 )
 
-st.set_page_config(page_title="HamilToniQ | Quantum Optimization Lab", page_icon="⚛️", layout="wide")
+st.set_page_config(page_title="Quantum Edge | Quantum Optimization Lab", page_icon="⚛️", layout="wide")
 
 st.markdown("""
 <style>
